@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 200 50% 8%;
+    --foreground: 40 40% 95%;
+
+    --card: 200 45% 12%;
+    --card-foreground: 40 40% 95%;
+
+    --popover: 200 45% 12%;
+    --popover-foreground: 40 40% 95%;
+
+    --primary: 180 60% 45%;
+    --primary-foreground: 200 50% 8%;
+
+    --secondary: 35 50% 90%;
+    --secondary-foreground: 200 50% 15%;
+
+    --muted: 200 30% 20%;
+    --muted-foreground: 200 20% 60%;
+
+    --accent: 25 70% 35%;
+    --accent-foreground: 40 40% 95%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 200 30% 25%;
+    --input: 200 30% 25%;
+    --ring: 180 60% 45%;
+
+    --radius: 1rem;
+
+    /* Custom brand colors */
+    --ocean-deep: 200 50% 8%;
+    --ocean-mid: 195 55% 18%;
+    --teal-glow: 180 60% 45%;
+    --teal-light: 180 50% 70%;
+    --cream: 35 50% 90%;
+    --cream-dark: 30 30% 80%;
+    --coffee-brown: 25 70% 25%;
+    --coffee-light: 25 50% 45%;
+
+    /* Gradients */
+    --gradient-ocean: linear-gradient(180deg, hsl(200, 50%, 8%) 0%, hsl(195, 55%, 18%) 50%, hsl(185, 50%, 25%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(200, 45%, 15%) 0%, hsl(195, 40%, 12%) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(180, 60%, 45%, 0.3) 0%, transparent 70%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 30px hsl(180, 60%, 45%, 0.15);
+    --shadow-glow: 0 0 60px hsl(180, 60%, 45%, 0.25);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 200 50% 8%;
+    --foreground: 40 40% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    background: var(--gradient-ocean);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--cream)) 0%, hsl(var(--teal-light)) 100%);
+  }
+
+  .glass-card {
+    @apply backdrop-blur-md border border-border/30;
+    background: linear-gradient(135deg, hsl(var(--card) / 0.8) 0%, hsl(var(--card) / 0.4) 100%);
+  }
+
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .fluid-shape {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 2s;
+  }
+
+  .animate-float-slow {
+    animation: float 8s ease-in-out infinite;
+    animation-delay: 1s;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 4s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 1s ease-out forwards;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(2deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,23 @@
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Categories from "@/components/Categories";
+import Menu from "@/components/Menu";
+import Footer from "@/components/Footer";
+
+const Index = () => {
+  return (
+    <div className="min-h-screen">
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Categories />
+        <Menu />
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default Index;
